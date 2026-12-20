@@ -82,7 +82,7 @@ def authorize(
 # ==========================================
 
 app = FastAPI(
-    title="EchoNote - AI Video Assistant",
+    title="VidSage AI - Video Intelligence Platform",
     version="1.0.0",
     dependencies=[Depends(authorize)],
     docs_url=None,
