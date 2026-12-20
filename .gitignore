@@ -1,0 +1,44 @@
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Virtual environments
+.venv/
+venv/
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+
+# Audio and video
+*.mp3
+*.mp4
+*.wav
+*.m4a
+*.webm
+*.mov
+
+# Generated data
+vector_db/
+chroma_db/
+downloads/
+uploads/
+temp/
+chunks/
+outputs/
+
+# Model files
+*.pt
+*.bin
+*.safetensors
+
+# Credentials
+*.pem
+*.key
+cookies.txt
+
+# Editor
+.vscode/
+.idea/

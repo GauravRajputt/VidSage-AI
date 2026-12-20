@@ -1,0 +1,62 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><title>EchoNote · Video workspace</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f7f7f4;color:#20221f;font:15px/1.55 Arial,sans-serif}header{background:white;border-bottom:1px solid #e6e6e0}main,nav{width:min(1130px,92%);margin:auto}nav,.row,.brand,.tabs,button,.line{display:flex;align-items:center;gap:10px}nav{height:74px}.brand{font-size:23px;letter-spacing:-1px;font-weight:750}.push{margin-left:auto}svg{width:18px;height:18px;flex:none}.logo{width:36px;height:36px;background:#ff613e;border-radius:11px;color:white;padding:5px}button,input,select,.file{font:inherit;color:inherit;border:1px solid #dedfd9;border-radius:10px;background:white;padding:12px 15px;min-width:0}button,select,.file{cursor:pointer}button{font-size:14px;font-weight:600;justify-content:center}button:hover,.file:hover{background:#f4f4ef}button:disabled{opacity:.6;cursor:wait}h1,h2,h3,p{margin:0}h1{font-size:clamp(32px,4vw,46px);letter-spacing:-2px;line-height:1.2;margin:40px 0 6px}h2{font-size:22px;letter-spacing:-.7px;line-height:1.3}p,small{color:#676a63}.panel{background:white;border:1px solid #e4e4de;border-radius:19px;padding:26px;box-shadow:0 3px 5px #29291504}form.panel{margin:24px 0 30px}.tabs{gap:23px;overflow:auto}.tabs button,nav button,.plain{padding:0;border:none;background:none;white-space:nowrap;color:#71746e}.tabs button{padding-bottom:12px;border-radius:0;border-bottom:2px solid transparent}.tabs .on{color:#20221f;border-color:#ff613e}.on svg,.accent{color:#ec4e2c}.line{margin-top:16px}.line input,.file{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.primary{background:#fa5937;color:white;border-color:transparent;padding-inline:22px}.primary:hover{background:#dd4323}.line>*{height:50px}.grid{display:grid;grid-template-columns:1.75fr 1fr;gap:22px;margin-bottom:50px}.grid>*{min-width:0}.pill{display:inline-block;font-size:11px;font-weight:bold;letter-spacing:1px;color:#a43b20;background:#ffede5;padding:4px 9px;border-radius:6px;text-transform:uppercase;margin-bottom:6px}.art{width:104px;height:76px;border-radius:12px}.result{gap:16px}.result div{min-width:0;overflow-wrap:anywhere}.result button{padding:10px}.notes{margin:24px 0;border-bottom:1px solid #eee}.copy{white-space:pre-wrap;overflow-wrap:anywhere;color:#494c47;line-height:1.78;max-height:480px;overflow:auto}h3{font-size:18px;letter-spacing:-.45px;margin-bottom:10px}aside{display:flex;flex-direction:column;gap:16px}aside h2{font-size:19px}.bubble{padding:15px;background:#f6f6f3;border-radius:4px 14px 14px;font-size:14px;white-space:pre-wrap;overflow-wrap:anywhere;margin-bottom:10px}.mine{background:#ffede6;margin-left:24px}.suggest{font-size:13px;font-weight:500;padding:8px 12px;margin-bottom:8px;text-align:left}.chat{max-height:320px;overflow:auto}aside form{margin-top:auto;display:flex;border:1px solid #dedfd9;border-radius:12px;padding:6px}aside input{flex:1;border:0;padding:7px;font-size:14px}aside button.primary{padding:10px}dialog{border:none;border-radius:16px;max-width:min(90%,450px);padding:28px}dialog::backdrop{background:#14171366}[hidden]{display:none!important}#status:not(:empty){margin-top:12px;color:#993816}#mode{font-size:13px;color:#696a62}#mode:before{content:'●';color:#f56a40;margin-right:6px}
+@media(max-width:850px){.grid{grid-template-columns:1fr}.line{flex-wrap:wrap}.line input,.file{flex-basis:100%}.line button{flex:1}.panel{padding:18px}.art{width:72px;height:62px}.tabs{gap:16px}h2{font-size:18px}.result{gap:10px}}
+@media(max-width:480px){nav button span,.art{display:none}.line>*{padding-inline:10px}.brand{font-size:20px}.notes{flex-wrap:wrap;gap:8px 14px}.notes button{font-size:13px;padding-bottom:6px}input{font-size:16px}}
+</style>
+<header><nav><div class=brand><svg class=logo viewBox="0 0 28 28" stroke=currentColor stroke-width=3 stroke-linecap=round><path d="M3 12v4m5-9v14m6-18v22m6-17v12m5-8v4"/></svg>EchoNote</div><div class=push id=mode>Sample mode</div><button onclick="document.querySelector('dialog').showModal()" aria-label="How it works" data-icon=help><span>How it works</span></button></nav></header>
+<main><h1>Video workspace</h1><p>Turn a video into searchable notes, action items and answers.</p>
+<form class=panel id=source><div class=tabs><button type=button class=on data-icon=video>YouTube link</button><button type=button data-icon=upload>Upload file</button></div>
+<div class=line><input name=url placeholder="Paste a YouTube link here" aria-label="YouTube link" required type=url><label hidden class=file tabindex=0 onkeydown="if(event.key==='Enter') this.click()" for=media>Choose audio or video · 100 MB max</label><input type=file hidden disabled required id=media name=file accept=".mp4,.mov,.webm,.wav,.mp3,.m4a"><select name=language aria-label=Language><option value=english>English</option><option value=hinglish>Hinglish</option></select><button class=primary data-icon=spark>Analyze video</button></div><div id=status role=status></div></form>
+<div class=grid><section class=panel><div class="row result">
+<svg class=art viewBox="0 0 104 76" preserveAspectRatio="xMidYMid slice" aria-hidden=true><rect width="104" height="76" fill="#ffd3ad"/><circle cx="69" cy="26" r="17" fill="#fff6cd"/><path fill="#ff9060" d="M0 35Q28 11 62 44L104 22V76H0"/><path fill="#ec593b" d="M0 32Q33 32 82 76H0"/><path fill="#333f39" d="M0 76Q58 64 73 46T104 38V76"/><path fill="#1a2725" d="M0 49Q21 48 72 76H0"/></svg>
+<div><span class=pill id=badge>Sample video</span><h2 id=title></h2></div><button class=push id=save data-icon=download title="Download notes" aria-label="Download notes"></button></div>
+<div class="tabs notes"></div><h3 id=heading></h3><div class=copy></div></section>
+<aside class=panel><div class=row><span class=accent data-icon=spark></span><h2>Ask EchoNote</h2></div><div class=chat aria-live=polite></div><div id=prompts></div><form id=ask><input aria-label="Question" required maxlength=2000 placeholder="Ask about this video…"><button aria-label=Send class=primary data-icon=send></button></form></aside></div></main>
+<dialog><h2>How it works</h2><ol><li>Paste a YouTube link or upload MP4, MOV, WebM, WAV, MP3 or M4A.</li><li>Choose the spoken language and analyze. Keep this page open while processing.</li><li>Browse notes, search the transcript with Ctrl or Cmd + F, and download your results. Chat expires after an hour or when five newer videos are processed.</li></ol><p>Sample mode uses fictional notes and preset answers. Live processing may send content to your configured AI providers.</p><br><button class=primary onclick="this.parentElement.close()">Got it</button></dialog>
+<script>
+const $=s=>document.querySelector(s), paths={video:'M3 6h18v12H3z M10 9l5 3-5 3z',upload:'M12 16V3m-5 5 5-5 5 5M3 15v6h18v-6',download:'M12 3v13m-5-5 5 5 5-5M3 16v5h18v-5',spark:'M10 3Q10 12 2 13Q10 13 10 22Q11 13 19 13Q10 12 10 3M19 2v6m-3-3h6',send:'M12 20V4M5 11l7-7 7 7',help:'M22 12a10 10 0 1 0-20 0 10 10 0 1 0 20 0M9 9a3 3 0 1 1 4 3q-1 0-1 2m0 3v.1'}
+document.querySelectorAll('[data-icon]').forEach(el=>el.insertAdjacentHTML('afterbegin','<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"><path d="'+paths[el.dataset.icon]+'"/></svg>'))
+const sample={title:'Product design weekly sync',summary:'The team agreed to simplify onboarding before the next beta. In usability tests, four of six participants stopped at the profile setup screen. They wanted to explore the product before adding personal details.\n\nThe new flow will take people straight to their first project. The team will review a prototype on Friday and decide how to measure success.',action_items:'Maya will share the revised prototype by Friday.\n\nDev will check whether existing accounts can skip setup.',key_decisions:'Make profile setup optional and open the first project immediately.',open_questions:'Which metric should the team use to evaluate onboarding?',transcript:'Maya — Four of six testers stopped at profile setup. They wanted to explore first.\n\nDev — Let’s make profiles optional and open the first project immediately. I’ll check if existing accounts can skip setup too.\n\nMaya — Agreed. I’ll share the prototype by Friday for review. Which metric should we use to measure success?'}
+const tabs={summary:'Summary',action_items:'Action items',key_decisions:'Decisions',open_questions:'Questions',transcript:'Transcript'}
+let data,demo=true
+const format=x=>Array.isArray(x)?x.map(v=>'• '+format(v)).join('\n'):typeof x==='object'&&x?Object.entries(x).map(([k,v])=>k+' — '+format(v)).join('\n'):String(x??'')
+function bubble(message,mine=false){let el=document.createElement('div');el.className='bubble'+(mine?' mine':'');el.textContent=message;$('.chat').append(el);$('.chat').scrollTop=$('.chat').scrollHeight;return el}
+function render(result){
+ data=result;$('#title').textContent=data.title;$('#badge').textContent=data.token?'Video notes':'Sample video'
+ $('.notes').replaceChildren()
+ for(let [k,label] of Object.entries(tabs)){
+ let b=document.createElement('button');b.textContent=label;$('.notes').append(b)
+ b.onclick=()=>{document.querySelectorAll('.notes button').forEach(x=>x.classList.toggle('on',x===b));$('#heading').textContent=k==='summary'?'Overview':label;$('.copy').textContent=format(data[k])||'Nothing found.';$('.copy').scrollTop=0}
+ }
+ $('.notes button').click();$('.chat').replaceChildren();$('#prompts').replaceChildren()
+ bubble(data.token?'What would you like to know about this video?':'Try a sample question about the design meeting.')
+ for(let q of ['What was decided?','What are the next steps?','What is still open?']){
+ let b=document.createElement('button');b.className='suggest';b.textContent=q;b.onclick=()=>{$('#ask input').value=q;$('#ask').requestSubmit()};$('#prompts').append(b)}
+}
+render(sample)
+$('#save').onclick=()=>{let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([[data.title,...Object.entries(tabs).map(([k,label])=>label+'\n'+format(data[k]))].join('\n\n')],{type:'text/plain'}));a.download='EchoNote.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
+const file=$('#media'),url=$('[name=url]')
+document.querySelectorAll('#source .tabs button').forEach((b,i)=>b.onclick=()=>{
+ $('#source .on').classList.remove('on');b.classList.add('on');file.disabled=!i;url.disabled=url.hidden=!!i;$('.file').hidden=!i;$('#status').textContent=''})
+file.onchange=()=>$('.file').textContent=file.files[0]?.name||'Choose audio or video'
+async function post(path,body){
+ let res=await fetch(path,{method:'POST',headers:{'X-EchoNote':'1'},body})
+ let obj=await res.json().catch(()=>({}))
+ if(!res.ok)throw Error(typeof obj.detail==='string'?obj.detail:'Request failed. Check the server or upload size.')
+ return obj
+}
+if(location.protocol!=='file:')fetch('/mode').then(r=>r.json()).then(x=>{demo=x.demo;$('#mode').textContent=demo?'Sample mode':'Live mode'}).catch(()=>$('#mode').textContent='Offline sample')
+$('#source').onsubmit=async e=>{
+ e.preventDefault();let s=$('#status'),btn=$('#source .primary')
+ if(demo){s.textContent='Sample mode only. Start the live server to analyze your own media.';return}
+ btn.disabled=true;s.textContent='Transcribing and preparing notes… This can take several minutes.'
+ try{render(await post('/analyze',new FormData(e.target)));s.textContent=''}catch(err){s.textContent=err.message}finally{btn.disabled=false}}
+$('#ask').onsubmit=async e=>{
+ e.preventDefault();let input=$('#ask input'),q=input.value.trim(),btn=$('#ask button')
+ if(!q||btn.disabled)return
+ input.value='';bubble(q,true);let reply=bubble('Thinking…');btn.disabled=true
+ try{reply.textContent=data.token?(await post('/ask',new URLSearchParams({question:q,token:data.token}))).answer:
+ /decid|decision/i.test(q)?data.key_decisions:/next|action|friday/i.test(q)?data.action_items:/open|metric/i.test(q)?data.open_questions:'Sample chat has preset answers. Choose a suggested question above or below.'}
+ catch(err){reply.textContent=err.message}finally{btn.disabled=false;$('.chat').scrollTop=$('.chat').scrollHeight}}
+</script></html>
