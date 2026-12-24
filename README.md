@@ -152,4 +152,5 @@ for generation. Only process media you have permission to use.
 - Timestamp-based answers
 - PDF report generation
 - Multilingual transcription
+- Background processing
 
